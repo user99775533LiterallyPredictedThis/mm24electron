@@ -7,8 +7,15 @@ function createWindow () {
   const mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
+    x: 0,
+    y: 0,
+    minHeight: 500,
+    minWidth: 500,
+    title: 'Hello', 
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
+      preload: path.join(__dirname, 'preload.js'),
+      nodeIntegration: true,
+      contextIsolation: false,
     }
   })
 
